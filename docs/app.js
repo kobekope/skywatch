@@ -161,7 +161,10 @@
     try {
       const res = await fetch(`${CFG.apiBase}/point/${lat}/${lon}/${radiusNm}`);
       bumpCounter();
-      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.detail || 'HTTP ' + res.status);
+      }
       const data = await res.json();
       const nowS = (data.now || Date.now()) / 1000;
       const fresh = new Map();
