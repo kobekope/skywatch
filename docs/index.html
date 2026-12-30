@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <title>Skywatch – Was fliegt da?</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>✈ Skywatch</h1>
+    <div id="status" class="status">Startet …</div>
+    <div class="header-buttons">
+      <button id="btn-compass" title="Ansicht mit dem Handy-Kompass drehen">🧭 Kompass</button>
+      <button id="btn-settings" title="Standort und Einstellungen">⚙ Standort</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="radar-panel">
+      <div class="view-toggle" role="tablist">
+        <button data-view="map" class="active" title="Draufsicht: Abstand und Richtung">Karte</button>
+        <button data-view="sky" title="Blick nach oben: Mitte = senkrecht über dir, Rand = Horizont">Himmel</button>
+      </div>
+      <svg id="radar" viewBox="-1.12 -1.12 2.24 2.24" aria-label="Radar"></svg>
+      <p id="view-hint" class="hint"></p>
+    </section>
+
+    <section class="side-panel">
+      <div id="detail" class="detail hidden"></div>
+      <div class="list-head">
+        <h2>In der Nähe</h2>
+        <label class="small"><input type="checkbox" id="opt-ground"> am Boden zeigen</label>
+      </div>
+      <ul id="list" class="list"></ul>
+    </section>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form">
+      <h2>Standort</h2>
+      <p class="small">Dein Standort wird nur in diesem Browser gespeichert. Zum Abrufen der Flugdaten werden auf etwa 1 km gerundete Koordinaten gesendet.</p>
+      <div class="row">
+        <label>Breite <input type="number" step="any" name="lat" required min="-90" max="90"></label>
+        <label>Länge <input type="number" step="any" name="lon" required min="-180" max="180"></label>
+      </div>
+      <button type="button" id="btn-geo">📍 Aktuellen Standort übernehmen</button>
+      <p id="geo-msg" class="small"></p>
+      <label>Umkreis: <output id="radius-out"></output> km
+        <input type="range" name="radius" min="10" max="150" step="5">
+      </label>
+      <label>Aktualisieren alle <output id="poll-out"></output> s
+        <input type="range" name="poll" min="20" max="120" step="5">
+      </label>
+      <p class="small">Der Datendienst erlaubt ca. 500 Abfragen pro Tag. Zwischen den Abfragen werden die Flugzeuge anhand von Kurs und Tempo weiterbewegt.</p>
+      <div class="row end">
+        <button value="cancel" formnovalidate>Abbrechen</button>
+        <button value="save" class="primary">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="small">
+    Positionsdaten: <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (ODbL) ·
+    Strecken: <a href="https://www.adsbdb.com" target="_blank" rel="noopener">adsbdb.com</a> ·
+    Streckenangaben stammen aus Datenbanken und können falsch sein.
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="aircraft-types.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
